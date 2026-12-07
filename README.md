@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Docs Assistant
 
-## Getting Started
+An AI assistant that answers questions about a company's internal documents and shows the source for every answer.
 
-First, run the development server:
+Live demo: https://ai-docs-assistant-six.vercel.app Status: work in progress. Step 1 of 6 is done: authentication, database and deployment.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What it will do
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Employees ask questions in plain language, for example "How many vacation days do new employees get?". The assistant finds the relevant parts of the company's documents and answers with links to the exact sources. If the documents don't contain the answer, it says so instead of guessing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This approach is called RAG (retrieval-augmented generation).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech stack
 
-## Learn More
+ - Next.js 16 (App Router) and TypeScript
+ - PostgreSQL on Neon with the pgvector extension
+ - Drizzle ORM and SQL migrations
+ - Better Auth for email and password sign-in
+ - Tailwind CSS
+ - Deployed on Vercel
 
-To learn more about Next.js, take a look at the following resources:
+## Roadmap
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [x] Project skeleton, database, authentication, deployment
+- [ ] Document upload, chunking and embeddings
+- [ ] Streaming chat with cited sources
+- [ ] Hybrid search (vector + full-text) and reranking
+- [ ] User roles and per-document access control
+- [ ] Embeddable website widget and Telegram bot
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run locally
 
-## Deploy on Vercel
+Requirements: Node.js 22 and a PostgreSQL database with pgvector (for example, a free Neon project).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Install dependencies:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env.local` and fill in the values:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
+
+3. Start the dev server and open http://localhost:3000:
+
+   ```bash
+   npm run dev
+   ```
+
+## Health check
+
+`GET /api/health` returns the database status and the installed pgvector version.
+
